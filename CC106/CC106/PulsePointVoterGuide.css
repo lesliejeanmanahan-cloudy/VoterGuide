@@ -1,0 +1,348 @@
+/* App Container */
+.app-container {
+  width: 280px;
+  height: 600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  font-size: 16px;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #2c5364, #203a43, #0F2027);
+  border-radius: 30px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo watermark */
+.app-container::before {
+  content: "";
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 495px;
+  height: 520px;
+  background: url("Commission-on-Elections.png") no-repeat center;
+  background-size: contain;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.app-container * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Status Bar */
+.status-bar {
+  font-family:'Segeo UI', sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 12px;
+  font-size: 14px;
+  color: #fff;
+  background: transparent;
+ 
+}
+
+.status-bar .center {
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Left group (signal + Wi-Fi) */
+.status-bar .left {
+  display: flex;
+  align-items: center;
+  gap: 0; /* walang space sa pagitan ng signal at Wi-Fi */
+}
+
+/* Right group (85% + battery) */
+.status-bar .right {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* spacing sa pagitan ng percentage at battery */
+}
+
+
+.status-bar .right span {
+  font-size: 14px;
+  font-weight: 500;
+  margin-right: -5px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  /* top-left positioning */
+  position: absolute;
+  top: 35px;
+  left: 12px;
+  margin: 0; /* tanggalin ang old margin */
+}
+
+.logo img {
+  width: 23px;
+  height: 23px;
+  border-radius: 5px;
+ 
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600px;
+  letter-spacing: 1px;
+  color: #fff;
+
+}
+
+.top-section {
+  background-color: black;
+  height: 100px;   /* babaguhin mo ito depende sa gusto mong taas */
+  border-radius: 30px 30px 0 0;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0 15px;
+    font-size: 13px;
+    color: gray;
+    margin-top: 45px;
+}
+
+/* ilagay sa middle link */
+.nav-links a:nth-child(2) {
+    margin: 0 auto; /* ito ang maggitna kay Mock Ballot */
+}
+
+/* underline effect */
+.nav-link {
+  position: relative;
+  color: gray;
+  text-decoration: none;
+  padding-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #2c5364;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.nav-link.active-link {
+  color: white;
+}
+
+.nav-link.active-link::after {
+  width: 100%;
+}
+
+.location-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 27px;
+  margin-left: 12px;
+  font-size: 20px;
+  position: relative;
+  overflow: visible; /* dito papalitan galing sa hidden */
+  z-index: 1000;     /* siguraduhin mas mataas sa ibang content */
+}
+
+.custom-select-wrapper {
+  position: relative;
+  flex: 1;          /* sumabay sa space ng row */
+}
+
+.custom-select {
+  position: relative;
+  user-select: none;
+}
+
+.custom-select-trigger {
+  background: rgba(15, 32, 39, 0.8);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid #fff;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  line-height: 1.2;
+  width: 140px;      /* controlled width */
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative; /* kailangan para sa ::after */
+}
+
+/* Arrow icon */
+.custom-select-trigger::after {
+  content: "▼";              /* arrow character */
+  position: absolute;
+  right: 8px;                /* fixed distance from right edge */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: white;
+  pointer-events: none;      /* para click-through sa trigger */
+}
+
+.custom-options {
+  position: absolute;
+  top: 100%;
+  left: 0;                 /* adjust kung gusto i-shift, pero icon safe */
+  width: 140px;            /* match sa trigger width */
+  max-height: 120px;       /* fixed height para scrollable */
+  overflow-y: auto;
+  background: rgba(15, 32, 39, 0.95);
+  border-radius: 5px;
+  border: 1px solid #fff;
+  display: none;
+  z-index: 2000;
+  padding: 0;
+  box-sizing: border-box;  /* para exact ang width at padding */
+
+  /* Scrollbar styling */
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: rgba(128,128,128,0.6) transparent; /* Firefox */
+}
+
+/* Chrome, Edge, Safari */
+.custom-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-options::-webkit-scrollbar-thumb {
+  background-color: rgba(128,128,128,0.6);
+  border-radius: 3px;
+}
+
+.custom-options::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(128,128,128,0.8);
+}
+
+.custom-options::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+.custom-option {
+  display: block;             /* each option in one line */
+  padding: 4px 10px;          /* consistent padding */
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  color: white;
+  line-height: 1.5;           /* space between lines */
+}
+
+.custom-option:hover {
+  background: rgba(0, 180, 216, 0.3);
+}
+
+.text p {
+    font-size: 17px !important;
+    margin: 15px 0 0 13px;
+    font-weight: 500;
+}
+
+.text2 p {
+    font-size: 13px !important;
+    margin: 0 0 0 17px;
+}
+
+.view-ballot-btn {
+  width: 240px;       /* kahit anong size gusto mo */
+  text-align: center; /* gitna text */
+  padding: 5px 0;     /* taas-baba na lang padding */
+  margin: 15px auto; 
+  background-color:  #203a43; /* mas light na gray */
+  border: none;
+  color: gray; /* text color */
+}
+
+  .divider-line {
+  display: block;
+  width: 80%;
+  height: 2px;
+  background-color: white;
+  margin: 11px auto;     /* lapit sa button, adjust kung gusto mo mas lapit */
+  border-radius: 2px;
+  position: relative;    /* para gumana ang z-index */
+  z-index: 10;           /* mas mataas kaysa sa watermark at iba pang relative elements */
+}
+
+
+
+
+h4 {
+	margin:10px 0 5px 23px;
+	font-size: 20px;
+}
+
+h4 + p {
+    margin:0 0 10px 23px; /* mas mataas na value = mas kanan */
+	font-size: 11px;
+}
+
+.explore-btn {
+    width: 240px;
+	text-align: center;
+	background-color: #1F3B56;
+    color: #fff;
+    border: none;
+	margin:0 0 0 18px;
+}
+
+.text3 {
+	font-size: 13px;
+	margin: 0 0 0 19px;
+}
+
+.text4 {
+	font-size: 12px;
+	margin: 0 0 0 20px;
+}
+
+
+/* Bottom Navbar */
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  border-top: 2px solid #ddd;
+  padding: 10px 0;
+  margin-top: 35px;
+}
+.bottom-nav a {
+  text-align: center;
+  color: #fff;
+  font-size: 12px;
+  text-decoration: none;
+  flex: 1;
+  margin-top:-5px;
+}
+.bottom-nav a i {
+  font-size: 20px;
+  display: block;
+  margin-top: 6px;
+}
+.bottom-nav a.active {
+  color: #007bff;
+  font-weight: 600;
+}

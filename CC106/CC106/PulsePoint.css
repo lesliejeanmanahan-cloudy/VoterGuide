@@ -1,0 +1,130 @@
+/* App Container */
+.app-container {
+  width: 280px;
+  height: 600px;
+  margin: auto;
+
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #2c5364, #203a43, #0F2027);
+  border-radius: 30px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo watermark sa taas lang */
+/* Logo watermark sa taas lang */
+.app-container::before {
+  content: "";
+  position: absolute;
+  top: -25px;
+  left: -3%;
+  transform: translateX(-50%);
+  width: 400px;      /* adjust kung gaano kalapad */
+  height: 350px;     /* taasan para bumaba pa yung image */
+  background: url("coe.jpg") no-repeat top left;
+  background-size: contain;  /* o pwede ring cover kung gusto mo sakop */
+  opacity: 0.3;      /* logo lang ang faded */
+  transform: rotate(-11deg);
+  z-index: 0;
+}
+
+
+.app-container * {
+  position: relative;
+  z-index: 1; /* para yung text nasa ibabaw ng logo */
+}
+
+/* Status Bar */
+.status-bar {
+  font-family:'Segeo UI', sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 12px;
+  font-size: 14px;
+  color: #fff;
+  background: transparent;
+}
+.status-bar .center {
+  font-weight: 600;
+}
+
+/* Logo + Title */
+.logo-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin: 50px 0 20px;
+}
+.logo-title img {
+  width: 30px;
+  height: px;
+  border-radius: 5px;
+}
+.logo-title h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+/* Main Content */
+.app-content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  padding: 70px 25px;
+}
+.app-content h2 {
+  margin: 10px 80px 10px 2px; /* top right bottom left */
+  /* padding: 0 150px 0 -150px; ← invalid (negative padding), so I removed */
+
+  font-size: 28px;
+  font-weight: 600;
+  text-align: left;
+  color: #fff;
+}
+.app-content p {
+  margin-right: 60px;
+  max-width: 260px;
+
+  font-size: 15px;
+  color: #e6e6e6;
+}
+
+/* Start Button */
+.btn-start {
+  display: inline-block;
+
+  margin-top: 100px;
+  padding: 14px 40px;
+
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+
+  color: #fff;
+  background: #2c5364;
+  border-radius: 10px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, background 0.3s;
+}
+.btn-start:hover {
+  transform: scale(1.05);
+  background: #f1f1f1;
+  color: #000; /* optional para hindi mag-white on white */
+}
